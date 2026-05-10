@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="app-shell">
+  <section id="login-page" class="panel login-panel">
+    <p class="eyebrow">Online quiz</p>
+    <h1 class="login-title">Welcome to Satya's Online Quiz Master</h1>
+    <p class="subtitle">Login and start your quiz journey.</p>
+
+    <div class="field-group">
+      <label for="username">Name</label>
+      <input type="text" id="username" placeholder="Enter your name">
+    </div>
+
+    <div class="field-group">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter password">
+    </div>
+
+    <button class="primary-btn" onclick="showDashboard()">Login</button>
+    <p id="login-error" class="error-message"></p>
+  </section>
+
+  <section id="app-page" class="app-layout hidden">
+    <aside class="quiz-sidebar">
+      <p class="eyebrow">Dashboard</p>
+      <h2 id="dashboard-title">Quiz Master</h2>
+
+      <div class="sidebar-menu">
+        <button class="sidebar-java" onclick="chooseSubject('java')">Java <small>20 questions</small></button>
+        <button class="sidebar-python" onclick="chooseSubject('python')">Python <small>20 questions</small></button>
+        <button class="sidebar-html" onclick="chooseSubject('html')">HTML <small>20 questions</small></button>
+      </div>
+
+      <button class="danger-btn sidebar-exit" onclick="exitQuiz()">Exit</button>
+    </aside>
+
+    <div class="app-content">
+      <section id="dashboard-content" class="panel content-panel">
+        <p class="eyebrow">Quiz dashboard</p>
+        <h1 id="welcome-dashboard" class="welcome-title">Welcome to Satya's Online Quiz Master</h1>
+        <p class="subtitle welcome-subtitle">Select your favourite language and attempt the quiz.</p>
+      </section>
+
+      <section id="difficulty-page" class="panel content-panel hidden">
+        <p class="eyebrow">Choose your quiz</p>
+        <h1 id="level-title">Select Level</h1>
+        <p class="subtitle">Which range of questions do you want?</p>
+
+        <div class="difficulty-grid">
+          <button class="level-btn low" onclick="startQuiz('low')">
+            <span>Low</span>
+            <small>Easy basics</small>
+          </button>
+          <button class="level-btn medium" onclick="startQuiz('medium')">
+            <span>Medium</span>
+            <small>Little tricky</small>
+          </button>
+          <button class="level-btn high" onclick="startQuiz('high')">
+            <span>High</span>
+            <small>Challenge mode</small>
+          </button>
+        </div>
+      </section>
+
+      <section id="quiz-page" class="panel quiz-panel hidden">
+        <div class="quiz-header">
+          <div>
+            <p class="eyebrow">Online Quiz Application</p>
+            <h2 id="welcome-text">Ready?</h2>
+          </div>
+          <p class="timer-box">Time Left: <span id="timer">30</span>s</p>
+        </div>
+
+        <h3 id="question"></h3>
+
+        <div class="options-grid">
+          <button onclick="checkAnswer(0)" id="opt0"></button>
+          <button onclick="checkAnswer(1)" id="opt1"></button>
+          <button onclick="checkAnswer(2)" id="opt2"></button>
+          <button onclick="checkAnswer(3)" id="opt3"></button>
+        </div>
+
+        <h2 id="result"></h2>
+
+        <div id="quiz-actions" class="quiz-actions hidden">
+          <button class="secondary-btn" onclick="goToLevels()">Back to Levels</button>
+          <button class="secondary-btn" onclick="showDashboardContent()">Dashboard</button>
+          <button class="danger-btn" onclick="exitQuiz()">Exit</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
